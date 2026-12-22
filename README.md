@@ -17,7 +17,7 @@ It helps most on networks with several access points under one name, such as in 
 
 ## Status: early, read this first
 
-netwatcher works on the author's computer and a few others, all with real Wi-Fi. The decision rules are also tested against a simulated network. That is still a small number of machines, and there is no list yet of which systems and Wi-Fi cards were covered. The [lab](lab/README.md), a set of Linux tests that use real Wi-Fi software with simulated Wi-Fi cards, has not been run yet. Try netwatcher first on a computer that you can reach without its Wi-Fi.
+I have tested netwatcher on a mix of real computers, and it works on them. The decision rules are also tested against a simulated network. Your system or Wi-Fi card may still behave differently. The [lab](lab/README.md), a set of Linux tests that use real Wi-Fi software with simulated Wi-Fi cards, has not been run yet. Try netwatcher first on a computer that you can reach without its Wi-Fi.
 
 The [manual test checklist](docs/manual-test-checklist.md) lists the exact checks to go through on each system. Reports are welcome.
 

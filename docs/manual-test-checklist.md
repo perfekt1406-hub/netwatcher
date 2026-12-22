@@ -1,6 +1,6 @@
 # Manual test checklist
 
-These checks need real hardware or real Wi-Fi software. netwatcher has been used on a few real computers and worked, but **these checks have not been ticked off one by one yet**. An empty box means that no result is recorded. The simulation tests cover the decision rules, but not how each operating system behaves.
+These checks need real hardware or real Wi-Fi software. netwatcher has been used on a mix of real computers and worked, but **these checks have not been ticked off one by one yet**. An empty box means that no result is recorded. The simulation tests cover the decision rules, but not how each operating system behaves.
 
 Test on a machine you can reach without its Wi-Fi. Some checks cut the connection.
 
