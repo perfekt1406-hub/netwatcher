@@ -2,7 +2,7 @@
 
 netwatcher asks the system's Wi-Fi software what it can do, and skips the steps that are not possible. It logs one line at start that names what is off and why, and another line if that changes. `netwatcher status` shows the same. On Linux, run it with `sudo`. Without root it often cannot reach wpa_supplicant and shows more features as off than the service has. This is common under NetworkManager.
 
-**Not yet run on real hardware:** the macOS and Windows support. The Linux lab has not been run yet either. This page describes what the code is written to do. The [checklist](manual-test-checklist.md) lists what still needs checking.
+**Testing so far:** netwatcher works on a few real computers, but there is no record yet of which systems on this page they cover. The Linux lab has not been run yet. This page describes what the code is written to do. The [checklist](manual-test-checklist.md) lists what to check on each system.
 
 ## What works where
 

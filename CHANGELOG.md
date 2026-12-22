@@ -16,7 +16,7 @@ First public version. Nothing has been released yet.
 
 ### Known limits
 
-- macOS and Windows support has not been run on real hardware. The Linux lab has not been run.
+- Used on a few real computers so far, with no record yet of which systems they cover. The Linux lab has not been run.
 - macOS hides network names from services, so only watching, diagnosing, reconnecting and resetting work there.
 - Normal iwd and ConnMan cannot be told which radio to use.
 - Windows 11 24H2 may block Wi-Fi details without location access.
