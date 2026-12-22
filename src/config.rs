@@ -591,7 +591,7 @@ mod tests {
 
         #[test]
         fn it_ignores_unknown_keys_and_shell_lines() {
-            let s = with_file("RUNDIR=/run/vm\nif true; then\nGUEST_X=1\n", &env_of(&[])).unwrap();
+            let s = with_file("OTHER_TOOL=/run/other\nif true; then\nUNRELATED=1\n", &env_of(&[])).unwrap();
             assert_eq!(s.hyst, 8);
         }
 
