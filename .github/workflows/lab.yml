@@ -1,0 +1,63 @@
+# Runs the simulated-radio lab (lab/README.md) against a real Wi-Fi stack. By hand only: it needs
+# root and the kernel module mac80211_hwsim.
+name: Lab
+
+on:
+  workflow_dispatch:
+    inputs:
+      variant:
+        description: Wi-Fi stack to test
+        type: choice
+        default: all
+        options: [all, wpa, wpa-dbus, nm, nm-nmcli, iwd, iwd-dev, nm-iwd]
+
+permissions:
+  contents: read
+
+jobs:
+  lab:
+    name: Lab (${{ matrix.variant }})
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: ${{ fromJSON(inputs.variant == 'all' && '["wpa","wpa-dbus","nm","nm-nmcli","iwd","iwd-dev","nm-iwd"]' || format('["{0}"]', inputs.variant)) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      VARIANT: ${{ matrix.variant }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the lab's tools
+        run: |
+          # Keep the packages from starting their services: a second iwd or NetworkManager on the
+          # runner would grab the simulated radios.
+          printf '#!/bin/sh\nexit 101\n' | sudo tee /usr/sbin/policy-rc.d >/dev/null
+          sudo chmod 755 /usr/sbin/policy-rc.d
+          sudo systemctl mask NetworkManager.service wpa_supplicant.service iwd.service hostapd.service
+          sudo apt-get update
+          # Older kernels keep mac80211_hwsim in a package of its own, newer ones include it.
+          # "lab.sh up" checks that the module is there.
+          extra="linux-modules-extra-$(uname -r)"
+          if apt-cache show "$extra" >/dev/null 2>&1; then
+            sudo apt-get install -y --no-install-recommends "$extra"
+          fi
+          sudo apt-get install -y --no-install-recommends \
+            hostapd iw dnsmasq-base nftables iputils-ping udhcpc wpasupplicant network-manager iwd \
+            dbus-daemon dbus-bin xdg-dbus-proxy
+      - name: Build
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+          cargo build --release --locked
+      - name: Start the lab
+        run: sudo lab/lab.sh up "$VARIANT"
+      - name: Run the tests
+        run: sudo lab/lab-tests.sh
+      - name: Show the lab's logs
+        if: failure()
+        run: sudo sh -c 'tail -n 60 /run/netwatcher-lab/*.log /run/netwatcher-lab/tests/watcher.*'
+      - name: Stop the lab
+        if: always()
+        run: sudo lab/lab.sh down

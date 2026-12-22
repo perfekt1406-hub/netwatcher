@@ -1,0 +1,4 @@
+wlan0:wifi:connected
+wlan1:wifi:unmanaged
+p2p-dev-wlan0:wifi-p2p:disconnected
+lo:loopback:connected (externally)

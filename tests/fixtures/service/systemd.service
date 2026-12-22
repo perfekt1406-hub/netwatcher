@@ -1,0 +1,23 @@
+# Made by `netwatcher install`; `netwatcher uninstall` removes it.
+[Unit]
+Description=netwatcher: keeps the Wi-Fi on an access point that works
+# Ordering only: started after, and so stopped before, whichever Wi-Fi stack is in use.
+After=wpa_supplicant.service NetworkManager.service iwd.service
+StartLimitIntervalSec=0
+
+[Service]
+ExecStart="/usr/local/bin/netwatcher" run
+Restart=on-failure
+RestartSec=5
+RestartPreventExitStatus=78
+NoNewPrivileges=yes
+ProtectHome=read-only
+PrivateTmp=yes
+UMask=0022
+RuntimeDirectory=netwatcher
+RuntimeDirectoryMode=0700
+StateDirectory=netwatcher
+StateDirectoryMode=0700
+
+[Install]
+WantedBy=multi-user.target

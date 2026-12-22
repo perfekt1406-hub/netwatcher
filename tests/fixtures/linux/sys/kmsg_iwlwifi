@@ -1,0 +1,10 @@
+6,100,50000000,-;iwlwifi 0000:03:00.0: loaded firmware version 77.0 op_mode iwlmvm
+3,101,60000000,-;iwlwifi 0000:03:00.0: Microcode SW error detected. Restarting 0x0.
+ SUBSYSTEM=pci
+ DEVICE=+pci:0000:03:00.0
+6,200,900000000,-;iwlwifi 0000:03:00.0: loaded firmware version 77.0 op_mode iwlmvm
+3,201,950000000,-;iwlwifi 0000:03:00.0: Microcode SW error detected. Restarting 0x2000000.
+ SUBSYSTEM=pci
+ DEVICE=+pci:0000:03:00.0
+4,202,960000000,c;iwlwifi 0000:03:00.0: Failed to load optional table; continuing
+3,203,970000000,-;usb 1-2: device descriptor read timeout

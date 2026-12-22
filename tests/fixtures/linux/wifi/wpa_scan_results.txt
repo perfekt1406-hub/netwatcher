@@ -1,0 +1,5 @@
+bssid / frequency / signal level / flags / ssid
+02:00:00:00:00:01	5180	-52	[WPA2-PSK-CCMP][ESS]	lab-main
+02:00:00:00:00:02	2437	-61	[WPA2-PSK-CCMP][WPS][ESS]	lab guest  net
+02:00:00:00:00:03	2412	-77	[ESS]	caf\xc3\xa9
+02:00:00:00:00:04	2462	-80	[WPA2-PSK-CCMP][ESS]	

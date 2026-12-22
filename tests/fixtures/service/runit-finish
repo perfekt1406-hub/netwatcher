@@ -1,0 +1,4 @@
+#!/bin/sh
+# Made by `netwatcher install`; `netwatcher uninstall` removes it.
+[ "$1" = 78 ] && sv down .
+exit 0

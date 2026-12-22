@@ -1,0 +1,12 @@
+# Build output
+/target/
+
+# Local-only reference copy of the original scripts (contains private setup details)
+/original/
+
+# Planning notes describe the private original setup; they stay local
+/docs/plans/
+
+# Claude Code local settings
+.claude/settings.local.json
+.claude/worktrees/

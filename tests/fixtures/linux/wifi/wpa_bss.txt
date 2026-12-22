@@ -1,0 +1,13 @@
+id=4
+bssid=02:00:00:00:00:01
+freq=5180
+level=-52
+ssid=lab-main
+id=5
+bssid=02:00:00:00:00:02
+freq=2437
+level=-61
+ssid=lab guest  net
+id=6
+bssid=02:00:00:00:00:03
+freq=24

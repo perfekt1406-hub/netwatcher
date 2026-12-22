@@ -1,0 +1,8 @@
+# Windows builds: link the C runtime in, so the binary needs no extra download, and load the
+# Wi-Fi DLL only when it is first used, because Windows Server lacks it by default.
+[target.'cfg(all(windows, target_env = "msvc"))']
+rustflags = [
+    "-Ctarget-feature=+crt-static",
+    "-Clink-arg=/DELAYLOAD:wlanapi.dll",
+    "-Clink-arg=delayimp.lib",
+]

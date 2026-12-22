@@ -1,0 +1,20 @@
+#!/sbin/openrc-run
+# Made by `netwatcher install`; `netwatcher uninstall` removes it.
+
+description="Keeps the Wi-Fi on an access point that works"
+supervisor=supervise-daemon
+command='/usr/local/bin/netwatcher'
+command_args='run'
+respawn_delay=5
+respawn_max=5
+respawn_period=60
+retry='TERM/45/KILL/5'
+umask=0022
+
+depend() {
+	after wpa_supplicant NetworkManager iwd
+}
+
+start_pre() {
+	checkpath --directory --mode 0700 --owner root:root /run/netwatcher
+}

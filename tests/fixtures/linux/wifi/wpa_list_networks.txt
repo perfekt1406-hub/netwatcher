@@ -1,0 +1,4 @@
+network id / ssid / bssid / flags
+0	lab-main	any	[CURRENT]
+1	lab-guest	any	[TEMP-DISABLED]
+2	lab-old	any	[DISABLED]

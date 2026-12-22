@@ -1,0 +1,34 @@
+2027-01-15 08:00:00 started
+2027-01-15 08:00:00 watching wlant with the lab stack
+2027-01-15 08:00:00 all features on
+2027-01-15 08:00:16 speed check of 'lab-main': testing the 2 strongest radios
+2027-01-15 08:00:25 speed check: 02:00:00:00:02:00 (2437 MHz, -50 dBm): down 878 KB/s, up 58 KB/s
+2027-01-15 08:00:35 speed check: 02:00:00:00:01:00 (2412 MHz, -58 dBm): down 292 KB/s, up 4 KB/s
+2027-01-15 08:00:36 speed check of 'lab-main': using 02:00:00:00:02:00 (2437 MHz, -50 dBm, down 878 KB/s, up 58 KB/s), 2 tested
+2027-01-15 08:07:29 trouble (dead) on 'lab-main' 02:00:00:00:02:00: router answered 0 of 15, internet no; the laptop sent 0 KB/s
+2027-01-15 08:07:29 radio 02:00:00:00:02:00 failed (bad-link), time 1: left alone for 10 min
+2027-01-15 08:07:35 trying 02:00:00:00:01:00 ('lab-main', 2412 MHz, -58 dBm): the radio in use is bad
+2027-01-15 08:07:40 now on 02:00:00:00:01:00 ('lab-main', 2412 MHz, -58 dBm): router answered 15 of 15, internet yes
+2027-01-15 08:07:40 network lab-main 'lab-main': keeping off: 02:00:00:00:02:00
+2027-01-15 08:17:37 trying 02:00:00:00:02:00 ('lab-main', 2437 MHz, -50 dBm): weak signal (-58 dBm)
+2027-01-15 08:17:42 now on 02:00:00:00:02:00 ('lab-main', 2437 MHz, -50 dBm): router answered 15 of 15, internet yes
+2027-01-15 08:25:29 trouble (dead) on 'lab-main' 02:00:00:00:02:00: router answered 15 of 15, internet no; the laptop sent 0 KB/s
+2027-01-15 08:25:29 the router answers, the internet does not: not this radio's fault
+2027-01-15 08:37:04 radio 02:00:00:00:02:00: 10 clean minutes, its failures are forgotten
+2027-01-15 08:40:49 trouble (flaky) on 'lab-main' 02:00:00:00:02:00: router answered 15 of 15, internet yes; the laptop sent 195 KB/s
+2027-01-15 08:40:49 the laptop was sending 195 KB/s: a full line, not the radio
+2027-01-15 09:00:28 trouble (dead) on 'lab-main' 02:00:00:00:02:00: router answered 0 of 15, internet no; the laptop sent 0 KB/s
+2027-01-15 09:00:28 radio 02:00:00:00:02:00 failed (bad-link), time 1: left alone for 10 min
+2027-01-15 09:00:34 trying 02:00:00:00:01:00 ('lab-main', 2412 MHz, -58 dBm): the radio in use is bad
+2027-01-15 09:00:49 02:00:00:00:01:00: router answered 0 of 15, internet no
+2027-01-15 09:00:49 radio 02:00:00:00:01:00 failed (bad-link), time 1: left alone for 10 min
+2027-01-15 09:00:49 network lab-main 'lab-main': keeping off: 02:00:00:00:02:00
+2027-01-15 09:00:49 nothing else works: reconnecting
+2027-01-15 09:01:05 still no internet after reconnecting
+2027-01-15 09:01:05 driver suspect after: the Wi-Fi reconnect did not help (1 card errors in the kernel log in 5 min, last: lab-card: firmware failed): resetting the driver, level 1
+2027-01-15 09:01:05 driver reset: lab stand-in: level 1 done
+2027-01-15 09:01:05 after the driver reset: internet back on 02:00:00:00:01:00 after 0 s
+2027-01-15 09:10:36 trying 02:00:00:00:02:00 ('lab-main', 2437 MHz, -50 dBm): weak signal (-58 dBm)
+2027-01-15 09:10:41 now on 02:00:00:00:02:00 ('lab-main', 2437 MHz, -50 dBm): router answered 15 of 15, internet yes
+2027-01-15 09:10:41 network lab-main 'lab-main': keeping off: 02:00:00:00:01:00
+2027-01-15 09:16:41 stopped

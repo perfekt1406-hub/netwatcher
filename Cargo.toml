@@ -1,0 +1,60 @@
+[package]
+name = "netwatcher"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.89"
+description = "Keeps a computer on the Wi-Fi access point that actually works, works out who is at fault when the Wi-Fi breaks, and repairs it."
+license = "MIT"
+readme = "README.md"
+keywords = ["wifi", "wireless", "watchdog", "network", "daemon"]
+categories = ["command-line-utilities", "network-programming"]
+
+[lib]
+name = "netwatcher"
+path = "src/lib.rs"
+
+[[bin]]
+name = "netwatcher"
+path = "src/main.rs"
+
+[dependencies]
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+ctrlc = { version = "3.5", features = ["termination"] }
+regex = "1"
+socket2 = { version = "0.6", features = ["all"] }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+zbus = "6"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6"
+objc2-core-wlan = "0.3"
+objc2-foundation = "0.3"
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.101", features = [
+    "Win32_Devices_DeviceAndDriverInstallation",
+    "Win32_Foundation",
+    "Win32_NetworkManagement_WiFi",
+    "Win32_NetworkManagement_IpHelper",
+    "Win32_NetworkManagement_Ndis",
+    "Win32_Networking_WinSock",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Registry",
+    "Win32_System_Threading",
+    "Win32_Security",
+    "Win32_System_Diagnostics_Debug",
+    "Win32_System_IO",
+] }
+windows-service = "0.8"
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
